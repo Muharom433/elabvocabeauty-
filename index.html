@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Labvocabeauty | Sistem Manajemen Laboratorium</title>
+  <meta name="description" content="Sistem manajemen laboratorium kecantikan vokasi untuk pengelolaan ruangan dan barang secara digital." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== AUTH PAGES ===== -->
+  <div id="auth-wrapper" class="auth-wrapper hidden">
+    <div class="auth-inner">
+      <!-- LEFT PROCEDURE -->
+      <div class="auth-procedure left-procedure">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>
+          Panduan Login
+        </h3>
+        <ol class="custom-steps">
+          <li><span class="step-num">1</span> Masukkan nama lengkap sesuai data yang didaftarkan ke sistem, bukan nama panggilan.</li>
+          <li><span class="step-num">2</span> Gunakan NIP resmi Anda sebagai identitas akun. Pastikan tidak ada spasi atau karakter tambahan.</li>
+          <li><span class="step-num">3</span> Masukkan password yang dibuat saat pendaftaran. Perhatikan huruf kapital dan karakter khusus.</li>
+          <li><span class="step-num">4</span> Klik tombol Masuk ke Sistem dan tunggu hingga halaman dashboard terbuka.</li>
+        </ol>
+        <hr class="procedure-divider" />
+        <div class="procedure-warning">
+          <strong>Peringatan:</strong> Login gagal berulang kali? Segera hubungi Super Admin untuk reset akses. Jangan mencoba login lebih dari 5 kali.
+        </div>
+      </div>
+
+      <!-- CENTER: CARDS -->
+      <div class="auth-cards-container">
+        <!-- LOGIN -->
+        <div id="page-login" class="auth-card active">
+          <div class="auth-brand">
+            <img src="logo-vocabeauty-nonlogin.png" alt="Logo e-Lab" class="auth-brand-img" />
+            <p class="auth-brand-tagline">Sistem Manajemen Laboratorium Kecantikan</p>
+          </div>
+          <div id="login-alert" class="alert hidden"></div>
+          <form id="form-login" novalidate>
+            <div class="form-group">
+              <label for="login-nama">Nama Lengkap</label>
+              <div class="input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="login-nama" placeholder="Masukkan nama lengkap" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="login-nip">NIP</label>
+              <div class="input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+                <input type="text" id="login-nip" placeholder="Masukkan NIP Anda" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="login-password">Password</label>
+              <div class="password-input-wrapper input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="login-password" placeholder="Masukkan password Anda" required />
+                <button type="button" class="btn-eye" onclick="togglePassword('login-password', this)" tabindex="-1" title="Tampilkan/Sembunyikan password">
+                  <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" id="btn-login" class="btn btn-primary btn-full btn-lg">Masuk ke Sistem</button>
+          </form>
+          <div class="auth-bottom-links">
+            <p class="auth-switch">Belum punya akun? <a href="#" id="goto-register">Daftar di sini</a></p>
+          </div>
+          <div class="auth-info-box">
+            Akun yang belum divalidasi Super Admin tidak dapat mengakses sistem meski data sudah benar.
+          </div>
+        </div>
+
+        <!-- REGISTER -->
+        <div id="page-register" class="auth-card">
+          <div class="auth-brand">
+            <img src="logo-vocabeauty-nonlogin.png" alt="Logo e-Lab" class="auth-brand-img" />
+          </div>
+          <h1 class="auth-title">Daftar Akun Baru</h1>
+          <p class="auth-subtitle">Akun Anda akan divalidasi oleh Super Admin sebelum bisa digunakan</p>
+          <div id="register-alert" class="alert hidden"></div>
+          <form id="form-register" novalidate>
+            <div class="form-group">
+              <label for="reg-nama">Nama Lengkap</label>
+              <div class="input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="reg-nama" placeholder="Masukkan nama lengkap" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-nip">NIP</label>
+              <div class="input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+                <input type="text" id="reg-nip" placeholder="Masukkan NIP" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-wa">Nomor WhatsApp</label>
+              <div class="input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <input type="text" id="reg-wa" placeholder="Contoh: 08123456789" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <div class="password-input-wrapper input-with-icon">
+                <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <input type="password" id="reg-password" placeholder="Buat password yang kuat" required />
+                <button type="button" class="btn-eye" onclick="togglePassword('reg-password', this)" tabindex="-1" title="Tampilkan/Sembunyikan password">
+                  <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </button>
+              </div>
+            </div>
+            <button type="submit" id="btn-register" class="btn btn-primary btn-full btn-lg">Kirim Pendaftaran</button>
+          </form>
+          <div class="auth-bottom-links">
+            <p class="auth-switch">Sudah punya akun? <a href="#" id="goto-login">Masuk di sini</a></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PROCEDURE -->
+      <div class="auth-procedure right-procedure">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+          Panduan Daftar Akun
+        </h3>
+        <ol class="custom-steps">
+          <li><span class="step-num">1</span> Klik Daftar di sini di bawah form login, lalu isi formulir dengan nama lengkap dan NIP yang valid sesuai data kepegawaian.</li>
+          <li><span class="step-num">2</span> Masukkan nomor WhatsApp aktif yang bisa dihubungi. Nomor ini akan dipakai untuk notifikasi dan komunikasi resmi.</li>
+          <li><span class="step-num">3</span> Buat password yang kuat — minimal 8 karakter, kombinasi huruf besar, huruf kecil, dan angka. Simpan di tempat aman.</li>
+          <li><span class="step-num">4</span> Setelah mendaftar, tunggu validasi dari Super Admin. Proses ini biasanya selesai dalam 1×24 jam kerja.</li>
+        </ol>
+        <hr class="procedure-divider" />
+        <div class="procedure-info">
+          Setelah divalidasi, Anda akan mendapat notifikasi WhatsApp. Baru setelah itu akun bisa digunakan untuk login.
+        </div>
+        <div class="procedure-badge">Validasi 1&times;24 jam kerja</div>
+      </div>
+    </div>
+    </div>
+  </div>
+
+  <!-- ===== SURAT BEBAS (NON LOGIN FULL PAGE) ===== -->
+  <div id="public-page-wrapper" class="public-page">
+    <header class="public-header">
+      <div class="public-header-logo">
+        <img src="logo-vocabeauty-nonlogin.png" alt="Logo e-Lab" class="public-header-img" />
+      </div>
+      <button class="btn btn-secondary goto-login-link">Login</button>
+    </header>
+    
+    <div class="public-content">
+      <div class="public-hero">
+        <h2>Layanan Surat Bebas Pinjam Alat Lab</h2>
+        <p>Silakan pilih layanan yang Anda butuhkan di bawah ini.</p>
+      </div>
+
+      <div class="public-switcher">
+        <button id="goto-ajukan-surat" class="switcher-card active">
+          <div class="switcher-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          </div>
+          <div class="switcher-text">
+            <h4>Ajukan surat baru</h4>
+            <p>Isi formulir pengajuan</p>
+          </div>
+        </button>
+        <button id="goto-cek-surat" class="switcher-card">
+          <div class="switcher-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          </div>
+          <div class="switcher-text">
+            <h4>Cek status pengajuan</h4>
+            <p>Gunakan NIM Anda</p>
+          </div>
+        </button>
+      </div>
+
+      <!-- SURAT BEBAS -->
+      <div id="page-surat-bebas" class="fullpage-card active">
+        <div id="surat-alert" class="alert hidden"></div>
+        <form id="form-surat-bebas" novalidate>
+          <div class="form-section">
+            <h3 class="section-title">Data Pemohon</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="surat-nama">Nama Lengkap Mahasiswa</label>
+                <input type="text" id="surat-nama" placeholder="Masukkan nama lengkap" required />
+              </div>
+              <div class="form-group">
+                <label for="surat-nim">NIM</label>
+                <input type="text" id="surat-nim" placeholder="Masukkan NIM" required />
+              </div>
+              <div class="form-group">
+                <label for="surat-prodi">Program Studi</label>
+                <input type="text" id="surat-prodi" placeholder="Contoh: D3 Tata Rias" required />
+              </div>
+              <div class="form-group">
+                <label for="surat-wa">Nomor WhatsApp</label>
+                <input type="text" id="surat-wa" placeholder="Contoh: 08123456789" required />
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-section">
+            <h3 class="section-title">Keperluan Pengajuan</h3>
+            <div class="form-group">
+              <label for="surat-keperluan">Keperluan</label>
+              <textarea id="surat-keperluan" placeholder="Contoh: Syarat Kelulusan / Wisuda" rows="3" required></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary goto-login-link">Batal</button>
+            <button type="submit" id="btn-surat-submit" class="btn btn-primary">Ajukan Surat</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- CEK SURAT BEBAS -->
+      <div id="page-cek-surat" class="fullpage-card hidden">
+        <div id="cek-surat-alert" class="alert hidden"></div>
+        <form id="form-cek-surat" novalidate>
+          <div class="form-group">
+            <label for="cek-nim">NIM Mahasiswa</label>
+            <div style="display: flex; gap: 12px; align-items: stretch;">
+              <input type="text" id="cek-nim" placeholder="Masukkan NIM Anda" required style="flex:1;" />
+              <button type="submit" id="btn-cek-surat-submit" class="btn btn-primary">Cek Status</button>
+            </div>
+          </div>
+        </form>
+        <div id="hasil-cek-surat" class="hidden result-box">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="app-wrapper" class="app-wrapper hidden">
+
+    <!-- SIDEBAR -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">e-Lab</div>
+        <img src="logo-vocabeauty-dark.png" alt="VocaBeauty" class="sidebar-brand-img img-dark" style="max-width:140px; margin-top:8px; display:block;" />
+        <img src="logo-vocabeauty-light.png" alt="VocaBeauty" class="sidebar-brand-img img-light" style="max-width:140px; margin-top:8px; display:none;" />
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <!-- Injected by JS -->
+      </nav>
+      <div class="sidebar-footer">
+        <button id="btn-logout" class="btn-logout">Keluar</button>
+        <button id="btn-logout-icon" class="btn-logout-icon" title="Keluar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" 
+               stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+      <!-- HEADER -->
+      <header class="top-header">
+        <button id="btn-hamburger" class="btn-hamburger" aria-label="Buka menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" 
+               stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="header-title" id="header-title">Dashboard</div>
+        <div class="header-user">
+          <button id="btn-theme-toggle" class="btn-icon theme-toggle" title="Ganti Tema">
+            <!-- Ikon default (bulan untuk mode gelap) -->
+            <svg id="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <svg id="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;display:none;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </button>
+          <div class="header-user-info">
+            <span id="header-user-name">-</span>
+            <span id="header-user-role" class="role-badge">-</span>
+          </div>
+          <div id="header-user-avatar" class="header-avatar" style="width:36px;height:36px;border-radius:50%;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-weight:600;margin-left:12px;overflow:hidden;background-size:cover;background-position:center;flex-shrink:0;"></div>
+        </div>
+      </header>
+
+      <!-- PAGES -->
+      <main class="page-content">
+
+        <!-- DASHBOARD -->
+        <section id="page-dashboard" class="page active">
+          <div class="section-header">
+            <div>
+              <h2>Dashboard</h2>
+              <p class="section-desc">Ringkasan kondisi laboratorium saat ini</p>
+            </div>
+          </div>
+          <div id="dashboard-cards" class="stat-grid"></div>
+          <div id="dashboard-tables" class="dashboard-tables"></div>
+        </section>
+
+        <!-- MANAJEMEN RUANGAN -->
+        <section id="page-ruangan" class="page">
+          <div class="section-header">
+            <div>
+              <h2>Manajemen Ruangan</h2>
+              <p class="section-desc">Kelola data ruangan laboratorium</p>
+            </div>
+            <button id="btn-tambah-ruangan" class="btn btn-primary">Tambah Ruangan</button>
+          </div>
+          <div class="filter-bar">
+            <input type="text" id="filter-ruangan" placeholder="Cari nama ruangan..." class="input-search" />
+            <select id="filter-status-ruangan" class="input-select">
+              <option value="">Semua Status</option>
+              <option value="Tersedia">Tersedia</option>
+              <option value="Digunakan">Digunakan</option>
+              <option value="Belum Bersih">Belum Bersih</option>
+            </select>
+          </div>
+          <div id="grid-ruangan" class="item-grid"></div>
+        </section>
+
+        <!-- BOOKING RUANGAN -->
+        <section id="page-booking" class="page">
+          <div class="section-header">
+            <div>
+              <h2>Booking Ruangan</h2>
+              <p class="section-desc">Pilih ruangan dan ajukan peminjaman</p>
+            </div>
+          </div>
+          <!-- Pilih Ruangan (admin only) -->
+          <div id="booking-room-selection">
+            <div class="booking-section-label">Pilih Ruangan yang Tersedia</div>
+            <div id="grid-booking-rooms" class="item-grid item-grid-sm"></div>
+            <div class="booking-section-label" style="margin-top:28px;">Riwayat Booking Saya</div>
+          </div>
+          <div class="filter-bar">
+            <select id="filter-status-booking" class="input-select">
+              <option value="">Semua Status</option>
+              <option value="Menunggu Persetujuan">Menunggu Persetujuan</option>
+              <option value="Disetujui">Disetujui</option>
+              <option value="Ditolak">Ditolak</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Menunggu Validasi Bersih">Menunggu Validasi Bersih</option>
+            </select>
+          </div>
+          <!-- Super Admin: card-row layout -->
+          <div id="booking-sa-cards" class="booking-sa-container"></div>
+          <!-- Admin biasa: tabel -->
+          <div class="table-wrapper" id="booking-table-wrapper">
+            <table class="data-table" id="table-booking">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Pemohon</th>
+                  <th>Ruangan</th>
+                  <th>Tanggal</th>
+                  <th>Waktu</th>
+                  <th>Keperluan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-booking"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- MANAJEMEN BARANG -->
+        <section id="page-barang" class="page">
+          <div class="section-header">
+            <div>
+              <h2>Manajemen Barang</h2>
+              <p class="section-desc">Data inventaris barang laboratorium</p>
+            </div>
+            <div style="display:flex; gap:12px; align-items:center;">
+              <button id="btn-export-barang" class="btn btn-secondary" onclick="exportBarangExcel()">Export Excel</button>
+              <button id="btn-tambah-barang" class="btn btn-primary" style="display:none;">Tambah Barang</button>
+            </div>
+          </div>
+          <!-- Room Picker -->
+          <div id="barang-room-picker" class="barang-room-picker">
+            <div class="room-picker-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              Pilih Ruangan yang ingin diperiksa:
+            </div>
+            <div id="barang-room-chips" class="room-picker-chips">
+              <!-- chips diisi via JS -->
+            </div>
+          </div>
+
+          <!-- Filter bar (hidden until room selected) -->
+          <div id="barang-filter-bar" class="filter-bar barang-filter-bar hidden">
+            <input type="text" id="filter-barang" placeholder="Cari nama barang..." class="input-search" />
+            <select id="filter-kondisi-barang" class="input-select">
+              <option value="">Semua Kondisi</option>
+              <option value="Baik">Baik</option>
+              <option value="Rusak">Rusak</option>
+              <option value="Expired">Expired</option>
+            </select>
+          </div>
+
+          <div id="barang-room-prompt" class="barang-room-prompt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56" height="56" opacity="0.25"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <p>Pilih ruangan di atas untuk menampilkan daftar barang.</p>
+          </div>
+          <div id="grid-barang" class="item-grid hidden"></div>
+        </section>
+
+        <!-- USULAN BARANG -->
+        <section id="page-usulan" class="page">
+          <div class="section-header">
+            <div>
+              <h2>Usulan Barang</h2>
+              <p class="section-desc">Ajukan kebutuhan barang laboratorium</p>
+            </div>
+            <button id="btn-tambah-usulan" class="btn btn-primary">Ajukan Usulan</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="table-usulan">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Foto</th>
+                  <th>Pemohon</th>
+                  <th>Nama Barang</th>
+                  <th>Jumlah</th>
+                  <th>Alasan</th>
+                  <th>Est. Harga</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-usulan"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PERSETUJUAN AKUN -->
+        <section id="page-akun" class="page">
+          <div class="section-header">
+            <div>
+              <h2>Persetujuan Akun</h2>
+              <p class="section-desc">Validasi akun dosen yang mendaftar</p>
+            </div>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="table-akun">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama</th>
+                  <th>NIP</th>
+                  <th>No WhatsApp</th>
+                  <th>Tanggal Daftar</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-akun"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- KELOLA AKUN (SuperAdmin) -->
+        <section id="page-kelola-akun" class="page">
+          <div class="section-header">
+            <div>
+              <h2>Kelola Akun</h2>
+              <p class="section-desc">Kelola semua akun yang terdaftar di sistem</p>
+            </div>
+          </div>
+          <div id="grid-kelola-akun" class="akun-grid"></div>
+        </section>
+
+        <!-- SURAT BEBAS LAB (SuperAdmin) -->
+        <section id="page-surat-admin" class="page">
+          <div class="section-header">
+            <div>
+              <h2>Surat Bebas Lab</h2>
+              <p class="section-desc">Persetujuan pengajuan surat bebas pinjam alat laboratorium dari mahasiswa</p>
+            </div>
+          </div>
+          <div class="filter-bar">
+            <select id="filter-status-surat" class="input-select">
+              <option value="">Semua Status</option>
+              <option value="Menunggu Persetujuan">Menunggu Persetujuan</option>
+              <option value="Disetujui">Disetujui</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" id="table-surat-admin">
+              <thead>
+                <tr>
+                  <th>No</th>
+                  <th>Nama Mahasiswa</th>
+                  <th>NIM</th>
+                  <th>Prodi</th>
+                  <th>No WA</th>
+                  <th>Keperluan</th>
+                  <th>Tanggal</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-surat-admin"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SK LABORATORIUM -->
+        <section id="page-sk" class="page">
+          <div class="section-header">
+            <div>
+              <h2>SOP Laboratorium</h2>
+              <p class="section-desc">Standar Operasional Prosedur (SOP) laboratorium</p>
+            </div>
+            <button id="btn-upload-sk" class="btn btn-primary" style="display:none;">Upload SOP Baru</button>
+          </div>
+          <div id="sk-container" class="profil-card" style="flex-direction: column; align-items: center; text-align: center; max-width: 100%;">
+            <!-- diisi via JS -->
+          </div>
+        </section>
+
+        <!-- PROFIL SAYA -->
+        <section id="page-profil" class="page">
+          <div class="section-header">
+            <div>
+              <h2>Profil Saya</h2>
+              <p class="section-desc">Informasi dan pengaturan akun Anda</p>
+            </div>
+            <button id="btn-edit-profil-open" class="btn btn-primary">Edit Profil</button>
+          </div>
+          <div id="profil-info" class="profil-card"></div>
+        </section>
+
+      </main>
+    </div>
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="bottom-nav-item active" data-page="page-dashboard">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
+             stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7"/>
+          <rect x="14" y="3" width="7" height="7"/>
+          <rect x="14" y="14" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button class="bottom-nav-item" data-page="page-booking">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
+             stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span>Booking</span>
+      </button>
+      <button class="bottom-nav-item" data-page="page-barang">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
+             stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 
+                   4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4
+                   A2 2 0 0021 16z"/>
+        </svg>
+        <span>Barang</span>
+      </button>
+      <button class="bottom-nav-item" data-page="page-usulan">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
+             stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        <span>Usulan</span>
+      </button>
+      <button class="bottom-nav-item" data-page="__more__">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" 
+             stroke="currentColor" stroke-width="2">
+          <circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/>
+          <circle cx="19" cy="12" r="1"/>
+        </svg>
+        <span>Lainnya</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ===== MODALS ===== -->
+
+  <!-- Modal Ruangan -->
+  <div id="modal-ruangan" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-ruangan-title">Tambah Ruangan</h3>
+        <button class="modal-close" data-close="modal-ruangan">X</button>
+      </div>
+      <form id="form-ruangan" novalidate>
+        <input type="hidden" id="ruangan-id" />
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 24px;margin-top:16px;">
+          <div class="form-group" style="padding:0;margin:0;">
+            <label for="ruangan-nama">Nama Ruangan</label>
+            <input type="text" id="ruangan-nama" placeholder="Contoh: Lab Kecantikan 1" required />
+          </div>
+          <div class="form-group" style="padding:0;margin:0;">
+            <label for="ruangan-kode">ID / Kode Ruangan</label>
+            <input type="text" id="ruangan-kode" placeholder="Contoh: LAB-KEC-01" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ruangan-kapasitas">Kapasitas (orang)</label>
+          <input type="number" id="ruangan-kapasitas" placeholder="Contoh: 30" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="ruangan-deskripsi">Deskripsi</label>
+          <textarea id="ruangan-deskripsi" placeholder="Deskripsi singkat fasilitas ruangan" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="ruangan-foto">Foto Ruangan (URL atau pilih file)</label>
+          <input type="file" id="ruangan-foto-file" accept="image/*" />
+          <input type="text" id="ruangan-foto" placeholder="Atau masukkan URL foto" style="margin-top:8px;" />
+          <div id="ruangan-foto-preview" class="foto-preview hidden"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modal-ruangan">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Booking -->
+  <div id="modal-booking" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Ajukan Booking Ruangan</h3>
+        <button class="modal-close" data-close="modal-booking">X</button>
+      </div>
+      <form id="form-booking" novalidate>
+        <div id="booking-room-info" style="display:none;background:var(--bg-secondary);border-radius:var(--radius);padding:12px;margin:16px 24px 0;"></div>
+        <div class="form-group" style="padding:0 24px;margin-top:16px;">
+          <label for="booking-ruangan">Pilih Ruangan</label>
+          <select id="booking-ruangan" required>
+            <option value="">-- Pilih Ruangan --</option>
+          </select>
+        </div>
+        <div class="form-group" style="padding:0 24px;">
+          <label for="booking-tanggal">Tanggal</label>
+          <input type="date" id="booking-tanggal" required />
+        </div>
+        <div class="form-group" style="padding:0 24px;">
+          <label for="booking-jam-mulai">Jam Mulai</label>
+          <input type="time" id="booking-jam-mulai" required />
+        </div>
+        <div class="form-group" style="padding:0 24px;">
+          <label for="booking-jam-selesai">Jam Selesai</label>
+          <input type="time" id="booking-jam-selesai" required />
+        </div>
+        <div class="form-group" style="padding:0 24px;">
+          <label for="booking-keperluan">Keperluan</label>
+          <textarea id="booking-keperluan" placeholder="Jelaskan keperluan penggunaan ruangan" rows="3" required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modal-booking">Batal</button>
+          <button type="submit" class="btn btn-primary">Ajukan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Selesai Booking (upload foto kebersihan) -->
+  <div id="modal-selesai" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Laporan Selesai Penggunaan</h3>
+        <button class="modal-close" data-close="modal-selesai">X</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-info">Unggah foto kondisi ruangan setelah selesai digunakan. Pastikan ruangan sudah dalam kondisi bersih dan rapi.</p>
+        <input type="hidden" id="selesai-booking-id" />
+        <div class="form-group">
+          <label for="selesai-foto">Foto Kondisi Ruangan</label>
+          <input type="file" id="selesai-foto" accept="image/*" required />
+        </div>
+        <div id="selesai-foto-preview" class="foto-preview hidden"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close="modal-selesai">Batal</button>
+        <button type="button" id="btn-konfirm-bersih" class="btn btn-primary">Kirim Laporan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Barang -->
+  <div id="modal-barang" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-barang-title">Tambah Barang</h3>
+        <button class="modal-close" data-close="modal-barang">X</button>
+      </div>
+      <form id="form-barang" novalidate>
+        <input type="hidden" id="barang-id" />
+        <div class="form-group">
+          <label for="barang-nama">Nama Barang</label>
+          <input type="text" id="barang-nama" placeholder="Contoh: Kursi Salon" required />
+        </div>
+        <div class="form-group">
+          <label for="barang-kategori">Kategori</label>
+          <input type="text" id="barang-kategori" placeholder="Contoh: Peralatan, Bahan Habis Pakai" required />
+        </div>
+        <div class="form-group">
+          <label for="barang-jumlah">Jumlah</label>
+          <input type="number" id="barang-jumlah" placeholder="Contoh: 10" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="barang-kondisi">Kondisi</label>
+          <select id="barang-kondisi" required>
+            <option value="Baik">Baik</option>
+            <option value="Rusak">Rusak</option>
+            <option value="Expired">Expired</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="barang-kadaluarsa">Tanggal Kadaluarsa (opsional)</label>
+          <input type="date" id="barang-kadaluarsa" />
+        </div>
+        <div class="form-group">
+          <label for="barang-lokasi">Lokasi Ruangan</label>
+          <select id="barang-lokasi" required>
+            <option value="">-- Pilih Ruangan --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Foto Barang (opsional)</label>
+          <input type="file" id="barang-foto-file" accept="image/*" />
+          <input type="text" id="barang-foto-url" placeholder="Atau masukkan URL foto" style="margin-top:8px;" />
+          <div id="barang-foto-preview" class="foto-preview hidden"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modal-barang">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Setujui Usulan (form barang pre-filled dari usulan) -->
+  <div id="modal-setujui-usulan" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Setujui Usulan — Tambah ke Inventaris</h3>
+        <button class="modal-close" data-close="modal-setujui-usulan">X</button>
+      </div>
+      <p style="padding:0 24px;margin-top:12px;font-size:0.88rem;color:var(--text-muted);">
+        Periksa dan sesuaikan data barang sebelum menyimpan ke inventaris.
+      </p>
+      <form id="form-setujui-usulan" novalidate>
+        <input type="hidden" id="setujui-usulan-id" />
+        <div class="form-group">
+          <label for="setujui-barang-nama">Nama Barang</label>
+          <input type="text" id="setujui-barang-nama" placeholder="Nama barang" required />
+        </div>
+        <div class="form-group">
+          <label for="setujui-barang-kategori">Kategori</label>
+          <input type="text" id="setujui-barang-kategori" placeholder="Contoh: Peralatan, Bahan Habis Pakai" />
+        </div>
+        <div class="form-group">
+          <label for="setujui-barang-jumlah">Jumlah</label>
+          <input type="number" id="setujui-barang-jumlah" placeholder="Jumlah" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="setujui-barang-kondisi">Kondisi</label>
+          <select id="setujui-barang-kondisi" required>
+            <option value="Baik">Baik</option>
+            <option value="Rusak">Rusak</option>
+            <option value="Expired">Expired</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="setujui-barang-kadaluarsa">Tanggal Kadaluarsa (opsional)</label>
+          <input type="date" id="setujui-barang-kadaluarsa" />
+        </div>
+        <div class="form-group">
+          <label for="setujui-barang-lokasi">Lokasi Ruangan</label>
+          <select id="setujui-barang-lokasi">
+            <option value="">-- Pilih Ruangan --</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Foto Barang (dari usulan / ganti manual)</label>
+          <div id="setujui-barang-foto-preview" class="foto-preview hidden"></div>
+          <input type="file" id="setujui-barang-foto-file" accept="image/*" style="margin-top:8px;" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modal-setujui-usulan">Batal</button>
+          <button type="submit" class="btn btn-success">Simpan ke Inventaris</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Usulan -->
+  <div id="modal-usulan" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Ajukan Usulan Barang</h3>
+        <button class="modal-close" data-close="modal-usulan">X</button>
+      </div>
+      <form id="form-usulan" novalidate>
+        <div class="form-group">
+          <label for="usulan-nama">Nama Barang</label>
+          <input type="text" id="usulan-nama" placeholder="Nama barang yang diusulkan" required />
+        </div>
+        <div class="form-group">
+          <label for="usulan-jumlah">Jumlah</label>
+          <input type="number" id="usulan-jumlah" placeholder="Jumlah yang dibutuhkan" min="1" required />
+        </div>
+        <div class="form-group">
+          <label for="usulan-alasan">Alasan Pengadaan</label>
+          <textarea id="usulan-alasan" placeholder="Jelaskan alasan mengapa barang ini dibutuhkan" rows="3" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="usulan-harga">Estimasi Harga (Rp)</label>
+          <input type="number" id="usulan-harga" placeholder="Estimasi harga per unit" min="0" required />
+        </div>
+        <div class="form-group">
+          <label>Foto Barang (opsional)</label>
+          <input type="file" id="usulan-foto-file" accept="image/*" />
+          <div id="usulan-foto-preview" class="foto-preview hidden"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modal-usulan">Batal</button>
+          <button type="submit" class="btn btn-primary">Ajukan Usulan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detail / Konfirmasi -->
+  <div id="modal-konfirmasi" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="konfirmasi-title">Konfirmasi</h3>
+        <button class="modal-close" data-close="modal-konfirmasi">X</button>
+      </div>
+      <div class="modal-body">
+        <p id="konfirmasi-pesan"></p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close="modal-konfirmasi">Batal</button>
+        <button type="button" id="btn-konfirmasi-ok" class="btn btn-danger">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tolak dengan Alasan -->
+  <div id="modal-tolak" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Tolak Pengajuan</h3>
+        <button class="modal-close" data-close="modal-tolak">X</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="tolak-id" />
+        <input type="hidden" id="tolak-type" />
+        <div class="form-group">
+          <label for="tolak-alasan">Alasan Penolakan</label>
+          <textarea id="tolak-alasan" placeholder="Tuliskan alasan penolakan..." rows="3"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close="modal-tolak">Batal</button>
+        <button type="button" id="btn-tolak-ok" class="btn btn-danger">Tolak</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Setujui Surat Bebas -->
+  <div id="modal-setujui-surat" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Setujui Surat Bebas Lab</h3>
+        <button class="modal-close" data-close="modal-setujui-surat">X</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="setujui-surat-id" />
+        <div class="form-group">
+          <label for="setujui-surat-nomor">Nomor Surat</label>
+          <input type="text" id="setujui-surat-nomor" placeholder="Contoh: 123/UN34.19/RT.02/BPA/2026" required />
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Isi nomor surat secara lengkap. Contoh: 123/UN34.19/RT.02/BPA/2026</p>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close="modal-setujui-surat">Batal</button>
+        <button type="button" id="btn-setujui-surat-ok" class="btn btn-success">Setujui</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Akun (SuperAdmin) -->
+  <div id="modal-edit-akun" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Akun</h3>
+        <button class="modal-close" data-close="modal-edit-akun">X</button>
+      </div>
+      <form id="form-edit-akun" novalidate>
+        <input type="hidden" id="edit-akun-id" />
+        <div class="form-group">
+          <label for="edit-akun-nama">Nama Lengkap</label>
+          <input type="text" id="edit-akun-nama" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-akun-nip">NIP</label>
+          <input type="text" id="edit-akun-nip" required />
+        </div>
+        <div class="form-group">
+          <label for="edit-akun-wa">No. WhatsApp</label>
+          <input type="text" id="edit-akun-wa" />
+        </div>
+        <div class="form-group">
+          <label for="edit-akun-password">Password</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="edit-akun-password" placeholder="Minimal 6 karakter" />
+            <button type="button" class="btn-eye" onclick="togglePassword('edit-akun-password', this)" tabindex="-1">
+              <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-akun-status">Status</label>
+          <select id="edit-akun-status">
+            <option value="Menunggu Persetujuan">Menunggu Persetujuan</option>
+            <option value="Disetujui">Disetujui</option>
+            <option value="Ditolak">Ditolak</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="edit-akun-role">Role</label>
+          <select id="edit-akun-role">
+            <option value="admin">Admin (Dosen)</option>
+            <option value="superadmin">Super Admin</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modal-edit-akun">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Profil (Edit Akun Sendiri) -->
+  <div id="modal-profil" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Profil Saya</h3>
+        <button class="modal-close" data-close="modal-profil">X</button>
+      </div>
+      <form id="form-profil" novalidate>
+        <div class="form-group">
+          <label>Foto Profil (Opsional)</label>
+          <div class="upload-area">
+            <input type="file" id="profil-edit-foto-file" accept="image/*" />
+            <div id="profil-edit-foto-preview" class="upload-preview hidden"></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="profil-edit-nama">Nama Lengkap</label>
+          <input type="text" id="profil-edit-nama" required />
+        </div>
+        <div class="form-group">
+          <label for="profil-edit-nip">NIP</label>
+          <input type="text" id="profil-edit-nip" required />
+        </div>
+        <div class="form-group">
+          <label for="profil-edit-wa">No. WhatsApp</label>
+          <input type="text" id="profil-edit-wa" />
+        </div>
+        <div class="form-group">
+          <label for="profil-edit-password">Password</label>
+          <div class="password-input-wrapper">
+            <input type="password" id="profil-edit-password" placeholder="Minimal 6 karakter" />
+            <button type="button" class="btn-eye" onclick="togglePassword('profil-edit-password', this)" tabindex="-1">
+              <svg class="eye-icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-icon eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modal-profil">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal SK -->
+  <div id="modal-sk" class="modal-overlay hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Upload SOP Baru</h3>
+        <button class="modal-close" data-close="modal-sk">X</button>
+      </div>
+      <form id="form-sk" novalidate>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="sk-nama">Nama Dokumen</label>
+            <input type="text" id="sk-nama" placeholder="Contoh: SOP Penggunaan Lab 2026" required />
+          </div>
+          <div class="form-group">
+            <label for="sk-file">File SOP (PDF)</label>
+            <input type="file" id="sk-file" accept="application/pdf" required />
+            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">Maksimal ukuran file: ~2MB agar database stabil.</p>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close="modal-sk">Batal</button>
+          <button type="submit" class="btn btn-primary">Upload</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Image Lightbox -->
+  <div id="modal-lightbox" class="lightbox-overlay hidden" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <img id="lightbox-img" src="" alt="Preview" class="lightbox-img" onclick="event.stopPropagation()" />
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
